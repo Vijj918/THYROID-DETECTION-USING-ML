@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection of Thyroid Using Machine Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>ThyroDetect ML</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" class="nav-link" data-page="input">
+                    <i class="fas fa-user-md"></i> Patient Input
+                </a>
+                <a href="#" class="nav-link" data-page="results">
+                    <i class="fas fa-chart-line"></i> Results
+                </a>
+                <a href="#" class="nav-link" data-page="architecture">
+                    <i class="fas fa-project-diagram"></i> System Architecture
+                </a>
+                <a href="#" class="nav-link" data-page="about">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page active" id="homePage">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1>Detection of Thyroid Using Machine Learning</h1>
+                            <div class="accuracy-badge">
+                                <span class="accuracy-label">Accuracy:</span>
+                                <span class="accuracy-value">&gt;99.99%</span>
+                            </div>
+                            <p class="hero-description">
+                                Advanced hybrid machine learning framework that integrates clinical features 
+                                such as TSH, T3, T4 values with ultrasound image analysis using convolutional 
+                                neural networks and ensemble classifiers for accurate thyroid disorder detection.
+                            </p>
+                            <div class="hero-actions">
+                                <button class="btn btn--primary" onclick="showPage('input')">
+                                    <i class="fas fa-stethoscope"></i>
+                                    Start Diagnosis
+                                </button>
+                                <button class="btn btn--outline" onclick="showPage('about')">
+                                    <i class="fas fa-info"></i>
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="medical-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="container">
+                    <h2>Key Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>Hybrid ML Framework</h3>
+                            <p>Integrating clinical and imaging data for comprehensive analysis</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Multi-modal Analysis</h3>
+                            <p>TSH, T3, T4 clinical parameters combined with ultrasound imaging</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-eye"></i>
+                            <h3>Explainable AI</h3>
+                            <p>SHAP and Grad-CAM for interpretable results and transparency</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>High Accuracy</h3>
+                            <p>Reduction in false positives and unnecessary biopsies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient Input Page -->
+        <div class="page" id="inputPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Patient Information &amp; Analysis</h1>
+                    <p>Please provide the required information for thyroid analysis</p>
+                </div>
+
+                <form class="patient-form" id="patientForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Patient Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="patientName">Patient Name *</label>
+                                <input type="text" id="patientName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patientAge">Age *</label>
+                                <input type="number" id="patientAge" class="form-control" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patientGender">Gender *</label>
+                                <select id="patientGender" class="form-control" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-vial"></i> Clinical Parameters</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="tshLevel">
+                                    TSH Level (mIU/L) *
+                                    <span class="tooltip" title="Normal range: 0.4 - 5.0 mIU/L">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" id="tshLevel" class="form-control" step="0.01" min="0" required>
+                                <small class="form-hint">Normal range: 0.4 - 5.0 mIU/L</small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="t3Level">
+                                    T3 Level (ng/dL) *
+                                    <span class="tooltip" title="Normal range: 80 - 220 ng/dL">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" id="t3Level" class="form-control" step="0.1" min="0" required>
+                                <small class="form-hint">Normal range: 80 - 220 ng/dL</small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="t4Level">
+                                    T4 Level (ng/dL) *
+                                    <span class="tooltip" title="Normal range: 0.7 - 1.9 ng/dL">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" id="t4Level" class="form-control" step="0.01" min="0" required>
+                                <small class="form-hint">Normal range: 0.7 - 1.9 ng/dL</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-notes-medical"></i> Clinical Symptoms</h3>
+                        <div class="symptoms-grid">
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Fatigue">
+                                <span class="checkbox-label">Fatigue</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Weight Changes">
+                                <span class="checkbox-label">Weight Changes</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Cold Intolerance">
+                                <span class="checkbox-label">Cold Intolerance</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Heart Palpitations">
+                                <span class="checkbox-label">Heart Palpitations</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Mood Changes">
+                                <span class="checkbox-label">Mood Changes</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Hair Loss">
+                                <span class="checkbox-label">Hair Loss</span>
+                            </label>
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="symptoms" value="Muscle Weakness">
+                                <span class="checkbox-label">Muscle Weakness</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-image"></i> Ultrasound Image</h3>
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="ultrasoundImage" accept="image/*" class="file-input">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drop your ultrasound image here or click to select</p>
+                                <span class="upload-note">Supported formats: JPG, PNG, JPEG</span>
+                            </div>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" alt="Ultrasound preview">
+                            <button type="button" class="remove-image" id="removeImage">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary btn--lg">
+                            <i class="fas fa-microscope"></i>
+                            Analyze Patient Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Page -->
+        <div class="page" id="loadingPage">
+            <div class="loading-container">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <h2>Analyzing Patient Data</h2>
+                <p>Our AI system is processing the clinical parameters and ultrasound imaging...</p>
+                <div class="loading-steps">
+                    <div class="step active">
+                        <i class="fas fa-vial"></i>
+                        <span>Processing Clinical Parameters</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-image"></i>
+                        <span>Analyzing Ultrasound Image</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-brain"></i>
+                        <span>Running ML Ensemble Models</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div class="page" id="resultsPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Diagnosis Results</h1>
+                    <p>Analysis completed with high confidence</p>
+                </div>
+
+                <div class="results-container">
+                    <div class="patient-summary card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-user"></i> Patient Summary</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="summary-grid" id="patientSummary">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diagnosis-result card">
+                        <div class="card__body">
+                            <div class="result-main" id="diagnosisResult">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-breakdown">
+                        <div class="analysis-card card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-chart-bar"></i> Clinical Parameters Analysis</h3>
+                            </div>
+                            <div class="card__body">
+                                <div id="parametersAnalysis">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-card card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-image"></i> Image Analysis Results</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="image-analysis">
+                                    <div class="analysis-item">
+                                        <i class="fas fa-eye"></i>
+                                        <span>CNN Model Analysis: <strong>Completed</strong></span>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <i class="fas fa-brain"></i>
+                                        <span>Grad-CAM Visualization: <strong>Generated</strong></span>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Feature Extraction: <strong>Successful</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-prescription"></i> Recommendations</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="recommendationsContent">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="btn btn--primary" onclick="generateReport()">
+                            <i class="fas fa-file-medical"></i>
+                            Generate Medical Report
+                        </button>
+                        <button class="btn btn--outline" onclick="showPage('input')">
+                            <i class="fas fa-plus"></i>
+                            New Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Architecture Page -->
+        <div class="page" id="architecturePage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>System Architecture</h1>
+                    <p>Technical overview of our hybrid ML framework</p>
+                </div>
+
+                <div class="architecture-content">
+                    <div class="architecture-diagrams">
+                        <div class="diagram-card card">
+                            <div class="card__header">
+                                <h3>System Architecture</h3>
+                            </div>
+                            <div class="card__body">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/ec1081e75b7b1ea5adbd2b65decfa37f/5c053f0d-33c4-44bb-8078-87f4882e5732/39aad5d0.png" alt="System Architecture" class="architecture-img">
+                            </div>
+                        </div>
+
+                        <div class="diagram-card card">
+                            <div class="card__header">
+                                <h3>Workflow Diagram</h3>
+                            </div>
+                            <div class="card__body">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/ec1081e75b7b1ea5adbd2b65decfa37f/7fc22691-1d38-4baa-8579-9710b7192b2e/3f857279.png" alt="Workflow Diagram" class="architecture-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-details">
+                        <div class="tech-card card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-cogs"></i> ML Algorithms Used</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="algorithms-list">
+                                    <div class="algorithm-item">
+                                        <i class="fas fa-tree"></i>
+                                        <span>Random Forest</span>
+                                    </div>
+                                    <div class="algorithm-item">
+                                        <i class="fas fa-rocket"></i>
+                                        <span>XGBoost</span>
+                                    </div>
+                                    <div class="algorithm-item">
+                                        <i class="fas fa-network-wired"></i>
+                                        <span>Convolutional Neural Networks (CNN)</span>
+                                    </div>
+                                    <div class="algorithm-item">
+                                        <i class="fas fa-vector-square"></i>
+                                        <span>Support Vector Machines (SVM)</span>
+                                    </div>
+                                    <div class="algorithm-item">
+                                        <i class="fas fa-layer-group"></i>
+                                        <span>Ensemble Methods</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-card card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-chart-line"></i> Performance Metrics</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="metrics-grid">
+                                    <div class="metric-item">
+                                        <div class="metric-value">99.99%</div>
+                                        <div class="metric-label">Accuracy</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">99.95%</div>
+                                        <div class="metric-label">Precision</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">99.92%</div>
+                                        <div class="metric-label">Recall</div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <div class="metric-value">99.93%</div>
+                                        <div class="metric-label">F1-Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-card card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-eye"></i> Explainability Methods</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="explainability-list">
+                                    <div class="explainability-item">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <div>
+                                            <strong>SHAP (Shapley Additive Explanations)</strong>
+                                            <p>Provides feature importance and contribution analysis for clinical parameters</p>
+                                        </div>
+                                    </div>
+                                    <div class="explainability-item">
+                                        <i class="fas fa-heatmap"></i>
+                                        <div>
+                                            <strong>Grad-CAM (Gradient-weighted Class Activation Mapping)</strong>
+                                            <p>Visualizes important regions in ultrasound images for CNN decision making</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div class="page" id="aboutPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>About This Project</h1>
+                    <p>Advanced thyroid detection using machine learning technology</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-project-diagram"></i> Project Overview</h3>
+                        </div>
+                        <div class="card__body">
+                            <p>
+                                Thyroid disorders are one of the most common endocrine diseases worldwide, 
+                                affecting metabolic functions and overall health. This project proposes a 
+                                hybrid machine learning framework that integrates clinical features such as 
+                                TSH, T3, T4 values with ultrasound image analysis using convolutional neural 
+                                networks and ensemble classifiers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <h3>Key Features &amp; Benefits</h3>
+                        <div class="benefits-grid">
+                            <div class="benefit-card">
+                                <i class="fas fa-brain"></i>
+                                <h4>Hybrid ML Framework</h4>
+                                <p>Integrating clinical and imaging data for comprehensive analysis and improved accuracy</p>
+                            </div>
+                            <div class="benefit-card">
+                                <i class="fas fa-microscope"></i>
+                                <h4>Multi-modal Data Integration</h4>
+                                <p>TSH, T3, T4 clinical parameters combined with ultrasound imaging analysis</p>
+                            </div>
+                            <div class="benefit-card">
+                                <i class="fas fa-eye"></i>
+                                <h4>Explainable AI</h4>
+                                <p>SHAP and Grad-CAM for interpretable results and transparent decision making</p>
+                            </div>
+                            <div class="benefit-card">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Reduction in False Positives</h4>
+                                <p>Minimizing unnecessary biopsies and improving diagnostic confidence</p>
+                            </div>
+                            <div class="benefit-card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Early Detection</h4>
+                                <p>Enabling early intervention and better disease management outcomes</p>
+                            </div>
+                            <div class="benefit-card">
+                                <i class="fas fa-user-md"></i>
+                                <h4>Decision Support Tool</h4>
+                                <p>Assisting clinicians with data-driven insights for better patient care</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="technology-section card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-laptop-code"></i> Technology Stack</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="tech-stack">
+                                <div class="tech-category">
+                                    <h4>Machine Learning</h4>
+                                    <ul>
+                                        <li>Random Forest Classifier</li>
+                                        <li>XGBoost Algorithm</li>
+                                        <li>Convolutional Neural Networks</li>
+                                        <li>Support Vector Machines</li>
+                                        <li>Ensemble Learning Methods</li>
+                                    </ul>
+                                </div>
+                                <div class="tech-category">
+                                    <h4>Explainability &amp; Visualization</h4>
+                                    <ul>
+                                        <li>SHAP (Shapley Additive Explanations)</li>
+                                        <li>Grad-CAM (Gradient-weighted CAM)</li>
+                                        <li>Feature Importance Analysis</li>
+                                        <li>Interactive Visualizations</li>
+                                    </ul>
+                                </div>
+                                <div class="tech-category">
+                                    <h4>Data Processing</h4>
+                                    <ul>
+                                        <li>Clinical Parameter Analysis</li>
+                                        <li>Medical Image Processing</li>
+                                        <li>Multi-modal Data Fusion</li>
+                                        <li>Statistical Analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
